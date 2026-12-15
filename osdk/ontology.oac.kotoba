@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-karma
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.karmaanchorprotocol.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-karma")
+  (:iri-base "https://itonami.cloud/ns/karma-anchor-protocol#")
+
+  (class :karma-anchor-protocol/KarmaAnchorRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:karma-anchor-protocol/DomainGovernedArtifact])
+    (:primary-key :karma-anchor-protocol/anchorId)
+    (:required [:karma-anchor-protocol/anchorId :karma-anchor-protocol/subjectAddress :karma-anchor-protocol/karmaScore :karma-anchor-protocol/anchorTimestamp :karma-anchor-protocol/anchorTxHash :karma-anchor-protocol/isImmutable :karma-anchor-protocol/entryId])
+    (:invariant "isImmutable == true implies no subsequent writes to karmaScore or anchorTxHash")
+    (:meaning "Enforces that once a KarmaAnchorRecord is marked immutable, its karmaScore and anchorTxHash cannot be modified."))
+
+  (class :karma-anchor-protocol/RebirthProof
+    (:extends [:kotoba/Resource])
+    (:implements [:karma-anchor-protocol/DomainGovernedArtifact])
+    (:primary-key :karma-anchor-protocol/proofId)
+    (:required [:karma-anchor-protocol/proofId :karma-anchor-protocol/circuitInputHash :karma-anchor-protocol/circuitOutputHash :karma-anchor-protocol/nullifierHash :karma-anchor-protocol/isVerified :karma-anchor-protocol/verificationTimestamp])
+    (:invariant "forall p1, p2: p1.proofId != p2.proofId implies p1.nullifierHash != p2.nullifierHash")
+    (:meaning "Guarantees that a RebirthProof's nullifierHash is unique across all proofs, preventing identity linkage."))
+
+  (class :karma-anchor-protocol/KarmaGraphNode
+    (:extends [:kotoba/Resource])
+    (:implements [:karma-anchor-protocol/DomainGovernedArtifact])
+    (:primary-key :karma-anchor-protocol/nodeId)
+    (:required [:karma-anchor-protocol/nodeId :karma-anchor-protocol/nodeType :karma-anchor-protocol/graphDepth :karma-anchor-protocol/connectionCount :karma-anchor-protocol/lastUpdated :karma-anchor-protocol/isActive :karma-anchor-protocol/anchorId :karma-anchor-protocol/sessionId :karma-anchor-protocol/entryId])
+    (:invariant "cumulativeKarma == previousEntry.cumulativeKarma + thisEntry.karmaDelta")
+    (:meaning "Ensures that cumulativeKarma values in KarmaLedgerEntry are monotonically consistent with karmaDelta."))
+
+  (class :karma-anchor-protocol/KarmaLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:karma-anchor-protocol/DomainGovernedArtifact])
+    (:primary-key :karma-anchor-protocol/entryId)
+    (:required [:karma-anchor-protocol/entryId :karma-anchor-protocol/subjectAddress :karma-anchor-protocol/karmaDelta :karma-anchor-protocol/cumulativeKarma :karma-anchor-protocol/entryTimestamp :karma-anchor-protocol/isSettled])
+    (:invariant "sessionState transitions only: initiated -> proving -> anchoring -> completed")
+    (:meaning "Enforces valid state transitions within a RebirthSession lifecycle."))
+
+  (class :karma-anchor-protocol/RebirthSession
+    (:extends [:kotoba/Resource])
+    (:implements [:karma-anchor-protocol/DomainGovernedArtifact])
+    (:primary-key :karma-anchor-protocol/sessionId)
+    (:required [:karma-anchor-protocol/sessionId :karma-anchor-protocol/initiatorAddress :karma-anchor-protocol/sessionState :karma-anchor-protocol/startedAt :karma-anchor-protocol/completedAt :karma-anchor-protocol/isCompleted :karma-anchor-protocol/proofId])
+    (:invariant "connectionCount == count of all linkTypes referencing this node")
+    (:meaning "Maintains consistency between connectionCount on KarmaGraphNode and actual edge count from linkTypes."))
+
+  (relation :karma-anchor-protocol/anchorSubjectRecord
+    (:from :karma-anchor-protocol/KarmaAnchorRecord)
+    (:to :karma-anchor-protocol/KarmaGraphNode)
+    (:foreign-key :karma-anchor-protocol/anchorId))
+
+  (relation :karma-anchor-protocol/rebirthProofSession
+    (:from :karma-anchor-protocol/RebirthProof)
+    (:to :karma-anchor-protocol/RebirthSession)
+    (:foreign-key :karma-anchor-protocol/proofId))
+
+  (relation :karma-anchor-protocol/ledgerEntryAnchor
+    (:from :karma-anchor-protocol/KarmaLedgerEntry)
+    (:to :karma-anchor-protocol/KarmaAnchorRecord)
+    (:foreign-key :karma-anchor-protocol/entryId))
+
+  (relation :karma-anchor-protocol/sessionGraphNode
+    (:from :karma-anchor-protocol/RebirthSession)
+    (:to :karma-anchor-protocol/KarmaGraphNode)
+    (:foreign-key :karma-anchor-protocol/sessionId))
+
+  (relation :karma-anchor-protocol/ledgerEntrySubjectNode
+    (:from :karma-anchor-protocol/KarmaLedgerEntry)
+    (:to :karma-anchor-protocol/KarmaGraphNode)
+    (:foreign-key :karma-anchor-protocol/entryId))
+
+  (action :karma-anchor-protocol/record-karma-anchor
+    (:target :karma-anchor-protocol/KarmaAnchorRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new immutable karma anchor record on-chain for a given subject address and karma score."))
+
+  (action :karma-anchor-protocol/verify-rebirth-proof
+    (:target :karma-anchor-protocol/RebirthProof)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers on-chain verification of a rebirth non-linkability proof using the RebirthVerifier contract."))
+
+  (action :karma-anchor-protocol/initiate-rebirth-session
+    (:target :karma-anchor-protocol/RebirthSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Starts a new rebirth session for an initiator address, transitioning state to initiated."))
+
+  (action :karma-anchor-protocol/settle-ledger-entry
+    (:target :karma-anchor-protocol/KarmaLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a karma ledger entry as settled, finalizing the cumulative karma calculation."))
+
+  (action :karma-anchor-protocol/activate-graph-node
+    (:target :karma-anchor-protocol/KarmaGraphNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a karma graph node, making it available for graph traversal and edge connections."))
+
+)

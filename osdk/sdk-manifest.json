@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-karma-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKarma",
+  "ontologySha256": "903980d0b12018a110512d86c4f3c445c3678a95bbec623f5816ca2e5d7e334d",
+  "ontologyMetadataSha256": "f6dc5ef65f6b7fa69befd3d9661d2bd24c08c218422ab826ec0cdca90e2bc221",
+  "sdkTreeSha256": "d5f465d0463118649addb32a0780e13eb54ee38610d35d930ea2fddacb4bb916",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "da297a079fd13f8d2bccb2ea035eb9a54f86357090b11f4accdcf7677d5ee7b0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8c5d1307382891916e4ef0c8a60c0a9f479a4b017d3345dbfb4f73b03ce2a182"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "586c906a6e8d8fc0ae33aa9a19055266b872d6ad719c812c7ef5eba4e3be5531"
+    },
+    {
+      "path": "sdk/ontology/actions/activateGraphNode.ts",
+      "sha256": "5e1713fef48f9c1f0f03e94c326f958c68e8cd63b2691073388062a80e590e04"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateRebirthSession.ts",
+      "sha256": "151d7a298e4c602a24a2f689f974bc911fd72004c316f7d1c2daf5fed284a697"
+    },
+    {
+      "path": "sdk/ontology/actions/recordKarmaAnchor.ts",
+      "sha256": "3702c97d1d0103d3d01f77181ec1b8c6606c1b55c652777edbc0e10b4ba5f890"
+    },
+    {
+      "path": "sdk/ontology/actions/settleLedgerEntry.ts",
+      "sha256": "2a77ccd987ffa94f803d0cf8667f9ed3dd94626b7a13d1bba297e2d75b3e060f"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyRebirthProof.ts",
+      "sha256": "abe04c02a1d895b380b4871521d1c25d586cd501ebbf2806836beea2d7c8e27b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "594040a478e6263ab49f232374bee8a517a28de52578afb6144de76049fd2d13"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "fd35ea8e3ff9736466dbd9838fc6a0cc8bb20f2cfc0732246c9bded1a0046c66"
+    },
+    {
+      "path": "sdk/ontology/objects/KarmaAnchorRecord.ts",
+      "sha256": "6a111545e3d5ccf94c531217360ee82ba0d34ff54966461a5960d71a88680f17"
+    },
+    {
+      "path": "sdk/ontology/objects/KarmaGraphNode.ts",
+      "sha256": "0fc94c8bc9b2d28ff14f49481108d8618dea66d4035935c1b7a6085ec0355caf"
+    },
+    {
+      "path": "sdk/ontology/objects/KarmaLedgerEntry.ts",
+      "sha256": "6af7a8d7c20ac383c3703731809e4dd1b9174eafad769bdfb1436f3c3e40e72d"
+    },
+    {
+      "path": "sdk/ontology/objects/RebirthProof.ts",
+      "sha256": "0142570141fd11737eba564f1a885fb6e12b7ecebd8f023fad1d795354ec7c23"
+    },
+    {
+      "path": "sdk/ontology/objects/RebirthSession.ts",
+      "sha256": "9ac996bc263afd8374e85c6385985b957762730d516e42a098cd05b4f3bb6a82"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
