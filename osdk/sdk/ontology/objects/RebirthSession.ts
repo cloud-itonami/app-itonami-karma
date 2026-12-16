@@ -18,32 +18,35 @@ import type {
 
 export namespace RebirthSession {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'initiatorAddress'
-    | 'isCompleted'
+    | 'initiatedAt'
+    | 'isNonLinkable'
+    | 'ontologyVerificationState'
+    | 'originNodeId'
     | 'proofId'
+    | 'repositoryAnchorId'
     | 'sessionId'
-    | 'sessionState'
-    | 'startedAt'
+    | 'sessionStatus'
+    | 'targetNodeId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly graphNodes: KarmaGraphNode.ObjectSet;
-    readonly proof: $SingleLinkAccessor<RebirthProof>;
+    readonly rebirthedNodes: KarmaGraphNode.ObjectSet;
+    readonly session: $SingleLinkAccessor<RebirthProof>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,15 +74,27 @@ export namespace RebirthSession {
     /**
      *   property status: active
      *
-     *   display name: 'InitiatorAddress'
+     *   display name: 'InitiatedAt'
      */
-    readonly initiatorAddress: $PropType['string'] | undefined;
+    readonly initiatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'IsNonLinkable'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly isNonLinkable: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OriginNodeId'
+     */
+    readonly originNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +104,27 @@ export namespace RebirthSession {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SessionId'
      */
     readonly sessionId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SessionState'
+     *   display name: 'SessionStatus'
      */
-    readonly sessionState: $PropType['string'] | undefined;
+    readonly sessionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetNodeId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface RebirthSession extends $ObjectTypeDefinition {
     strictProps: RebirthSession.StrictProps;
     requiredProps: 'sessionId';
     apiName: 'RebirthSession';
-    description: 'A session tracking the lifecycle of a rebirth event from initiation through proof generation to on-chain anchoring.';
+    description: 'A session tracking the lifecycle of a non-linkable rebirth event for a karma graph node.';
     displayName: 'Rebirth Session';
     icon: {
       type: 'blueprint';
@@ -155,14 +176,14 @@ export interface RebirthSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      graphNodes: $ObjectMetadata.Link<KarmaGraphNode, true>;
-      proof: $ObjectMetadata.Link<RebirthProof, false>;
+      rebirthedNodes: $ObjectMetadata.Link<KarmaGraphNode, true>;
+      session: $ObjectMetadata.Link<RebirthProof, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'sessionId';
@@ -171,9 +192,9 @@ export interface RebirthSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,15 +222,27 @@ export interface RebirthSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InitiatorAddress'
+       *   display name: 'InitiatedAt'
        */
-      initiatorAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      initiatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'IsNonLinkable'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isNonLinkable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OriginNodeId'
+       */
+      originNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +252,27 @@ export interface RebirthSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SessionId'
        */
       sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionState'
+       *   display name: 'SessionStatus'
        */
-      sessionState: $PropertyDef<'string', 'nullable', 'single'>;
+      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetNodeId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

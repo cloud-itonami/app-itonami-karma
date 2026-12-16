@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace settleLedgerEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    cumulativeKarma: {
-      displayName: 'CumulativeKarma';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,14 +35,14 @@ export namespace settleLedgerEntry {
       nullable: false;
       type: 'string';
     };
-    entryTimestamp: {
-      displayName: 'EntryTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    fromNodeId: {
+      displayName: 'FromNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,14 +59,38 @@ export namespace settleLedgerEntry {
       nullable: true;
       type: 'boolean';
     };
-    karmaDelta: {
-      displayName: 'KarmaDelta';
+    karmaAmount: {
+      displayName: 'KarmaAmount';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
-    subjectAddress: {
-      displayName: 'SubjectAddress';
+    nodeId: {
+      displayName: 'NodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    settledAt: {
+      displayName: 'SettledAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    toNodeId: {
+      displayName: 'ToNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +110,36 @@ export namespace settleLedgerEntry {
   };
 
   /**
-   * Marks a karma ledger entry as settled, finalizing the cumulative karma calculation.
+   * Settles a pending karma ledger entry, finalizing the karma transfer between nodes.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly cumulativeKarma: ActionParam.PrimitiveType<'integer'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entryId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entryTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly fromNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isSettled?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly karmaDelta: ActionParam.PrimitiveType<'integer'>;
+    readonly karmaAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly subjectAddress: ActionParam.PrimitiveType<'string'>;
+    readonly nodeId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly settledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly toNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace settleLedgerEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a karma ledger entry as settled, finalizing the cumulative karma calculation.
+     * Settles a pending karma ledger entry, finalizing the karma transfer between nodes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: settleLedgerEntry.Params,
@@ -132,29 +164,33 @@ export namespace settleLedgerEntry {
 }
 
 /**
- * Marks a karma ledger entry as settled, finalizing the cumulative karma calculation.
+ * Settles a pending karma ledger entry, finalizing the karma transfer between nodes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} cumulativeKarma
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entryId
- * @param {ActionParam.PrimitiveType<"timestamp">} [entryTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} fromNodeId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isSettled]
- * @param {ActionParam.PrimitiveType<"integer">} karmaDelta
- * @param {ActionParam.PrimitiveType<"string">} subjectAddress
+ * @param {ActionParam.PrimitiveType<"double">} karmaAmount
+ * @param {ActionParam.PrimitiveType<"string">} [nodeId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [settledAt]
+ * @param {ActionParam.PrimitiveType<"string">} toNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface settleLedgerEntry extends ActionDefinition<settleLedgerEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'settleLedgerEntry';
-    description: 'Marks a karma ledger entry as settled, finalizing the cumulative karma calculation.';
+    description: 'Settles a pending karma ledger entry, finalizing the karma transfer between nodes.';
     displayName: 'Settle Ledger Entry';
     modifiedEntities: {
       KarmaLedgerEntry: {

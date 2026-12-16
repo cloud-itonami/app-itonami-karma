@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KarmaAnchorRecord } from './KarmaAnchorRecord.js';
 import type { KarmaGraphNode } from './KarmaGraphNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,37 +17,40 @@ import type {
 
 export namespace KarmaLedgerEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cumulativeKarma'
     | 'egressPermitted'
     | 'entryId'
-    | 'entryTimestamp'
     | 'executionMode'
+    | 'fromNodeId'
     | 'governanceStatus'
     | 'isSettled'
-    | 'karmaDelta'
-    | 'subjectAddress'
+    | 'karmaAmount'
+    | 'nodeId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'settledAt'
+    | 'toNodeId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly anchorRecords: KarmaAnchorRecord.ObjectSet;
-    readonly graphNodes: KarmaGraphNode.ObjectSet;
+    readonly sourceNode: $SingleLinkAccessor<KarmaGraphNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CumulativeKarma'
+     *   display name: 'CreatedAt'
      */
-    readonly cumulativeKarma: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -64,15 +66,15 @@ export namespace KarmaLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryTimestamp'
-     */
-    readonly entryTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FromNodeId'
+     */
+    readonly fromNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +90,39 @@ export namespace KarmaLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'KarmaDelta'
+     *   display name: 'KarmaAmount'
      */
-    readonly karmaDelta: $PropType['integer'] | undefined;
+    readonly karmaAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubjectAddress'
+     *   display name: 'NodeId'
      */
-    readonly subjectAddress: $PropType['string'] | undefined;
+    readonly nodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettledAt'
+     */
+    readonly settledAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ToNodeId'
+     */
+    readonly toNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface KarmaLedgerEntry extends $ObjectTypeDefinition {
     strictProps: KarmaLedgerEntry.StrictProps;
     requiredProps: 'entryId';
     apiName: 'KarmaLedgerEntry';
-    description: 'An individual entry in the karma ledger tracking cumulative karma changes for a subject.';
+    description: 'A single immutable entry in the karma ledger recording a karma transfer or adjustment.';
     displayName: 'Karma Ledger Entry';
     icon: {
       type: 'blueprint';
@@ -148,14 +174,13 @@ export interface KarmaLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anchorRecords: $ObjectMetadata.Link<KarmaAnchorRecord, true>;
-      graphNodes: $ObjectMetadata.Link<KarmaGraphNode, true>;
+      sourceNode: $ObjectMetadata.Link<KarmaGraphNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entryId';
@@ -164,15 +189,15 @@ export interface KarmaLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CumulativeKarma'
+       *   display name: 'CreatedAt'
        */
-      cumulativeKarma: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,15 +213,15 @@ export interface KarmaLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryTimestamp'
-       */
-      entryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FromNodeId'
+       */
+      fromNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +237,39 @@ export interface KarmaLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KarmaDelta'
+       *   display name: 'KarmaAmount'
        */
-      karmaDelta: $PropertyDef<'integer', 'nullable', 'single'>;
+      karmaAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubjectAddress'
+       *   display name: 'NodeId'
        */
-      subjectAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettledAt'
+       */
+      settledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ToNodeId'
+       */
+      toNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KarmaGraphNode } from './KarmaGraphNode.js';
-import type { KarmaLedgerEntry } from './KarmaLedgerEntry.js';
+import type { KarmaAnchorContract } from './KarmaAnchorContract.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +20,43 @@ import type {
 
 export namespace KarmaAnchorRecord {
   export type PropertyKeys =
+    | 'anchorConfirmed'
+    | 'anchorDigest'
     | 'anchorId'
-    | 'anchorTimestamp'
-    | 'anchorTxHash'
+    | 'blockHeight'
+    | 'canonicalTargetId'
+    | 'contractId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isImmutable'
     | 'karmaScore'
-    | 'subjectAddress'
+    | 'ontologyVerificationState'
+    | 'recordedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly graphNodes: KarmaGraphNode.ObjectSet;
-    readonly ledgerEntry: $SingleLinkAccessor<KarmaLedgerEntry>;
+    readonly anchoredNodes: KarmaGraphNode.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly deployingContract: $SingleLinkAccessor<KarmaAnchorContract>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AnchorConfirmed'
+     */
+    readonly anchorConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AnchorDigest'
+     */
+    readonly anchorDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,15 +66,21 @@ export namespace KarmaAnchorRecord {
     /**
      *   property status: active
      *
-     *   display name: 'AnchorTimestamp'
+     *   display name: 'BlockHeight'
      */
-    readonly anchorTimestamp: $PropType['timestamp'] | undefined;
+    readonly blockHeight: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AnchorTxHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly anchorTxHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractId'
+     */
+    readonly contractId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,12 +96,6 @@ export namespace KarmaAnchorRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -89,21 +108,27 @@ export namespace KarmaAnchorRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsImmutable'
-     */
-    readonly isImmutable: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'KarmaScore'
      */
-    readonly karmaScore: $PropType['integer'] | undefined;
+    readonly karmaScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubjectAddress'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly subjectAddress: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordedAt'
+     */
+    readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface KarmaAnchorRecord extends $ObjectTypeDefinition {
     strictProps: KarmaAnchorRecord.StrictProps;
     requiredProps: 'anchorId';
     apiName: 'KarmaAnchorRecord';
-    description: 'An on-chain anchor entry that immutably records a karma event tied to a specific address and timestamp.';
+    description: 'Immutable on-chain anchor binding a karma score to a specific graph node at a given block height.';
     displayName: 'Karma Anchor Record';
     icon: {
       type: 'blueprint';
@@ -155,19 +180,33 @@ export interface KarmaAnchorRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      graphNodes: $ObjectMetadata.Link<KarmaGraphNode, true>;
-      ledgerEntry: $ObjectMetadata.Link<KarmaLedgerEntry, false>;
+      anchoredNodes: $ObjectMetadata.Link<KarmaGraphNode, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      deployingContract: $ObjectMetadata.Link<KarmaAnchorContract, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'anchorId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AnchorConfirmed'
+       */
+      anchorConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AnchorDigest'
+       */
+      anchorDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,15 +216,21 @@ export interface KarmaAnchorRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AnchorTimestamp'
+       *   display name: 'BlockHeight'
        */
-      anchorTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      blockHeight: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AnchorTxHash'
+       *   display name: 'CanonicalTargetId'
        */
-      anchorTxHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractId'
+       */
+      contractId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,12 +246,6 @@ export interface KarmaAnchorRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -219,21 +258,27 @@ export interface KarmaAnchorRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsImmutable'
-       */
-      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'KarmaScore'
        */
-      karmaScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      karmaScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubjectAddress'
+       *   display name: 'OntologyVerificationState'
        */
-      subjectAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordedAt'
+       */
+      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
