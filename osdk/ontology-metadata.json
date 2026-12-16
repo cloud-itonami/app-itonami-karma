@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-graph-node": {
       "apiName": "activate-graph-node",
-      "description": "Activates a karma graph node, making it available for graph traversal and edge connections.",
+      "description": "Activates a karma graph node, making it eligible for karma ledger entries and anchoring.",
       "displayName": "Activate Graph Node",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "anchorId": {
           "dataType": {
             "type": "string"
@@ -20,13 +29,13 @@
           "required": false,
           "typeClasses": []
         },
-        "connectionCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConnectionCount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -38,6 +47,15 @@
           "required": true,
           "typeClasses": []
         },
+        "currentKarma": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CurrentKarma",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -45,15 +63,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "entryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntryId",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -118,30 +127,12 @@
             }
           }
         },
-        "graphDepth": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "GraphDepth",
-          "required": true,
-          "typeClasses": []
-        },
         "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastUpdated": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastUpdated",
           "required": false,
           "typeClasses": []
         },
@@ -154,6 +145,15 @@
           "required": true,
           "typeClasses": []
         },
+        "nodeName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NodeName",
+          "required": true,
+          "typeClasses": []
+        },
         "nodeType": {
           "dataType": {
             "type": "string"
@@ -161,6 +161,24 @@
           "description": "",
           "displayName": "NodeType",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sessionId": {
@@ -196,7 +214,7 @@
     },
     "initiate-rebirth-session": {
       "apiName": "initiate-rebirth-session",
-      "description": "Starts a new rebirth session for an initiator address, transitioning state to initiated.",
+      "description": "Initiates a new non-linkable rebirth session for a graph node using the rebirth circuit.",
       "displayName": "Initiate Rebirth Session",
       "operations": [
         {
@@ -205,12 +223,12 @@
         }
       ],
       "parameters": {
-        "completedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -294,22 +312,40 @@
             }
           }
         },
-        "initiatorAddress": {
+        "initiatedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "InitiatorAddress",
-          "required": true,
+          "displayName": "InitiatedAt",
+          "required": false,
           "typeClasses": []
         },
-        "isCompleted": {
+        "isNonLinkable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCompleted",
+          "displayName": "IsNonLinkable",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginNodeId",
+          "required": true,
           "typeClasses": []
         },
         "proofId": {
@@ -318,6 +354,15 @@
           },
           "description": "",
           "displayName": "ProofId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -330,21 +375,21 @@
           "required": true,
           "typeClasses": []
         },
-        "sessionState": {
+        "sessionStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionState",
+          "displayName": "SessionStatus",
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
+        "targetNodeId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "TargetNodeId",
           "required": true,
           "typeClasses": []
         },
@@ -372,7 +417,7 @@
     },
     "record-karma-anchor": {
       "apiName": "record-karma-anchor",
-      "description": "Creates a new immutable karma anchor record on-chain for a given subject address and karma score.",
+      "description": "Creates a new immutable anchor record binding a karma score to a graph node at a specific block height.",
       "displayName": "Record Karma Anchor",
       "operations": [
         {
@@ -381,6 +426,24 @@
         }
       ],
       "parameters": {
+        "anchorConfirmed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AnchorConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
+        "anchorDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnchorDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "anchorId": {
           "dataType": {
             "type": "string"
@@ -390,21 +453,30 @@
           "required": true,
           "typeClasses": []
         },
-        "anchorTimestamp": {
+        "blockHeight": {
           "dataType": {
-            "type": "timestamp"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "AnchorTimestamp",
+          "displayName": "BlockHeight",
           "required": true,
           "typeClasses": []
         },
-        "anchorTxHash": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AnchorTxHash",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contractId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractId",
           "required": false,
           "typeClasses": []
         },
@@ -424,15 +496,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "entryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntryId",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -497,31 +560,40 @@
             }
           }
         },
-        "isImmutable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsImmutable",
-          "required": false,
-          "typeClasses": []
-        },
         "karmaScore": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "KarmaScore",
           "required": true,
           "typeClasses": []
         },
-        "subjectAddress": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubjectAddress",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -548,7 +620,7 @@
     },
     "settle-ledger-entry": {
       "apiName": "settle-ledger-entry",
-      "description": "Marks a karma ledger entry as settled, finalizing the cumulative karma calculation.",
+      "description": "Settles a pending karma ledger entry, finalizing the karma transfer between nodes.",
       "displayName": "Settle Ledger Entry",
       "operations": [
         {
@@ -557,21 +629,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "cumulativeKarma": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CumulativeKarma",
           "required": true,
           "typeClasses": []
         },
@@ -591,15 +663,6 @@
           "description": "",
           "displayName": "EntryId",
           "required": true,
-          "typeClasses": []
-        },
-        "entryTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EntryTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -628,6 +691,15 @@
               }
             }
           }
+        },
+        "fromNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FromNodeId",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -673,21 +745,57 @@
           "required": false,
           "typeClasses": []
         },
-        "karmaDelta": {
+        "karmaAmount": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "KarmaDelta",
+          "displayName": "KarmaAmount",
           "required": true,
           "typeClasses": []
         },
-        "subjectAddress": {
+        "nodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubjectAddress",
+          "displayName": "NodeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "settledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SettledAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "toNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToNodeId",
           "required": true,
           "typeClasses": []
         },
@@ -715,7 +823,7 @@
     },
     "verify-rebirth-proof": {
       "apiName": "verify-rebirth-proof",
-      "description": "Triggers on-chain verification of a rebirth non-linkability proof using the RebirthVerifier contract.",
+      "description": "Verifies a cryptographic proof generated by the rebirth circuit against the on-chain verifier.",
       "displayName": "Verify Rebirth Proof",
       "operations": [
         {
@@ -724,21 +832,21 @@
         }
       ],
       "parameters": {
-        "circuitInputHash": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CircuitInputHash",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "circuitOutputHash": {
+        "circuitOutput": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CircuitOutputHash",
+          "displayName": "CircuitOutput",
           "required": true,
           "typeClasses": []
         },
@@ -831,12 +939,21 @@
           "required": false,
           "typeClasses": []
         },
-        "nullifierHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NullifierHash",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "proofDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProofDigest",
           "required": true,
           "typeClasses": []
         },
@@ -846,6 +963,24 @@
           },
           "description": "",
           "displayName": "ProofId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
           "required": true,
           "typeClasses": []
         },
@@ -867,12 +1002,12 @@
           "required": true,
           "typeClasses": []
         },
-        "verificationTimestamp": {
+        "verifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "VerificationTimestamp",
+          "displayName": "VerifiedAt",
           "required": false,
           "typeClasses": []
         }
@@ -883,117 +1018,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-karma under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "KarmaAnchorRecord": {
+    "KarmaAnchorContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,20 +1129,259 @@
       },
       "linkTypes": [
         {
-          "apiName": "graphNodes",
+          "apiName": "anchorRecords",
           "cardinality": "MANY",
-          "displayName": "graphNodes",
-          "linkTypeRid": "ri.KarmaAnchorRecord.anchor-subject-record.KarmaGraphNode",
+          "displayName": "anchorRecords",
+          "linkTypeRid": "ri.KarmaAnchorContract.deploys-anchor-contract.KarmaAnchorRecord",
+          "objectTypeApiName": "KarmaAnchorRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "KarmaAnchorContract",
+        "datasources": [],
+        "description": "A deployed Solidity smart contract instance responsible for anchoring karma records on-chain.",
+        "displayName": "Karma Anchor Contract",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "contractId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KarmaAnchorContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chainId": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ChainId",
+            "rid": "ri.KarmaAnchorContract.chainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContractAddress",
+            "rid": "ri.KarmaAnchorContract.contractAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContractId",
+            "rid": "ri.KarmaAnchorContract.contractId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.KarmaAnchorContract.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deployedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeployedAt",
+            "rid": "ri.KarmaAnchorContract.deployedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.KarmaAnchorContract.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.KarmaAnchorContract.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "foundryProfile": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FoundryProfile",
+            "rid": "ri.KarmaAnchorContract.foundryProfile",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.KarmaAnchorContract.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isDeployed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsDeployed",
+            "rid": "ri.KarmaAnchorContract.isDeployed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KarmaAnchorContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KarmaAnchorContract.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.KarmaAnchorContract.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.KarmaAnchorContract.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.KarmaAnchorContract",
+        "status": "ACTIVE",
+        "titleProperty": "contractId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "KarmaAnchorRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "anchoredNodes",
+          "cardinality": "MANY",
+          "displayName": "anchoredNodes",
+          "linkTypeRid": "ri.KarmaAnchorRecord.anchors-graph-node.KarmaGraphNode",
           "objectTypeApiName": "KarmaGraphNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ledgerEntry",
+          "apiName": "deployingContract",
           "cardinality": "ONE",
-          "displayName": "ledgerEntry",
-          "foreignKeyPropertyApiName": "entryId",
-          "linkTypeRid": "ri.KarmaLedgerEntry.ledger-entry-anchor.KarmaAnchorRecord",
-          "objectTypeApiName": "KarmaLedgerEntry",
+          "displayName": "deployingContract",
+          "foreignKeyPropertyApiName": "contractId",
+          "linkTypeRid": "ri.KarmaAnchorContract.deploys-anchor-contract.KarmaAnchorRecord",
+          "objectTypeApiName": "KarmaAnchorContract",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.karma-graph-anchoring-to-repository-anchor.KarmaAnchorRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.karma-graph-anchoring-to-canonical-parent.KarmaAnchorRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1023,7 +1389,7 @@
         "aliases": [],
         "apiName": "KarmaAnchorRecord",
         "datasources": [],
-        "description": "An on-chain anchor entry that immutably records a karma event tied to a specific address and timestamp.",
+        "description": "Immutable on-chain anchor binding a karma score to a specific graph node at a given block height.",
         "displayName": "Karma Anchor Record",
         "icon": {
           "color": "#2D72D2",
@@ -1033,6 +1399,30 @@
         "pluralDisplayName": "",
         "primaryKey": "anchorId",
         "properties": {
+          "anchorConfirmed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AnchorConfirmed",
+            "rid": "ri.KarmaAnchorRecord.anchorConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "anchorDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnchorDigest",
+            "rid": "ri.KarmaAnchorRecord.anchorDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "anchorId": {
             "dataType": {
               "type": "string"
@@ -1045,24 +1435,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "anchorTimestamp": {
+          "blockHeight": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "AnchorTimestamp",
-            "rid": "ri.KarmaAnchorRecord.anchorTimestamp",
+            "displayName": "BlockHeight",
+            "rid": "ri.KarmaAnchorRecord.blockHeight",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "anchorTxHash": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AnchorTxHash",
-            "rid": "ri.KarmaAnchorRecord.anchorTxHash",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KarmaAnchorRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContractId",
+            "rid": "ri.KarmaAnchorRecord.contractId",
             "status": {
               "type": "active"
             },
@@ -1093,18 +1495,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryId",
-            "rid": "ri.KarmaAnchorRecord.entryId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1129,21 +1519,9 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isImmutable": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsImmutable",
-            "rid": "ri.KarmaAnchorRecord.isImmutable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "karmaScore": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "KarmaScore",
             "rid": "ri.KarmaAnchorRecord.karmaScore",
@@ -1153,12 +1531,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subjectAddress": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubjectAddress",
-            "rid": "ri.KarmaAnchorRecord.subjectAddress",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KarmaAnchorRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.KarmaAnchorRecord.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KarmaAnchorRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1199,7 +1601,7 @@
     "KarmaGraphNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1208,30 +1610,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "anchorRecord",
+          "apiName": "anchorRecords",
           "cardinality": "ONE",
-          "displayName": "anchorRecord",
+          "displayName": "anchorRecords",
           "foreignKeyPropertyApiName": "anchorId",
-          "linkTypeRid": "ri.KarmaAnchorRecord.anchor-subject-record.KarmaGraphNode",
+          "linkTypeRid": "ri.KarmaAnchorRecord.anchors-graph-node.KarmaGraphNode",
           "objectTypeApiName": "KarmaAnchorRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "session",
-          "cardinality": "ONE",
-          "displayName": "session",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.RebirthSession.session-graph-node.KarmaGraphNode",
-          "objectTypeApiName": "RebirthSession",
+          "apiName": "ledgerEntries",
+          "cardinality": "MANY",
+          "displayName": "ledgerEntries",
+          "linkTypeRid": "ri.KarmaGraphNode.originates-ledger-entry.KarmaLedgerEntry",
+          "objectTypeApiName": "KarmaLedgerEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ledgerEntry",
+          "apiName": "rebirthSession",
           "cardinality": "ONE",
-          "displayName": "ledgerEntry",
-          "foreignKeyPropertyApiName": "entryId",
-          "linkTypeRid": "ri.KarmaLedgerEntry.ledger-entry-subject-node.KarmaGraphNode",
-          "objectTypeApiName": "KarmaLedgerEntry",
+          "displayName": "rebirthSession",
+          "foreignKeyPropertyApiName": "sessionId",
+          "linkTypeRid": "ri.RebirthSession.rebirths-graph-node.KarmaGraphNode",
+          "objectTypeApiName": "RebirthSession",
           "status": "ACTIVE"
         }
       ],
@@ -1239,7 +1640,7 @@
         "aliases": [],
         "apiName": "KarmaGraphNode",
         "datasources": [],
-        "description": "A node in the karma interaction graph representing an entity or event in the ledger.",
+        "description": "A vertex in the karma interaction graph representing an agent or entity with associated reputation.",
         "displayName": "Karma Graph Node",
         "icon": {
           "color": "#2D72D2",
@@ -1249,6 +1650,18 @@
         "pluralDisplayName": "",
         "primaryKey": "nodeId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.KarmaGraphNode.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "anchorId": {
             "dataType": {
               "type": "string"
@@ -1261,12 +1674,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "connectionCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ConnectionCount",
-            "rid": "ri.KarmaGraphNode.connectionCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KarmaGraphNode.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1285,24 +1698,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
+          "currentKarma": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "EgressPermitted",
-            "rid": "ri.KarmaGraphNode.egressPermitted",
+            "displayName": "CurrentKarma",
+            "rid": "ri.KarmaGraphNode.currentKarma",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
+          "egressPermitted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "EntryId",
-            "rid": "ri.KarmaGraphNode.entryId",
+            "displayName": "EgressPermitted",
+            "rid": "ri.KarmaGraphNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1333,36 +1746,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "graphDepth": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "GraphDepth",
-            "rid": "ri.KarmaGraphNode.graphDepth",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isActive": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "IsActive",
             "rid": "ri.KarmaGraphNode.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastUpdated": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastUpdated",
-            "rid": "ri.KarmaGraphNode.lastUpdated",
             "status": {
               "type": "active"
             },
@@ -1381,12 +1770,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "nodeName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NodeName",
+            "rid": "ri.KarmaGraphNode.nodeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "nodeType": {
             "dataType": {
               "type": "string"
             },
             "displayName": "NodeType",
             "rid": "ri.KarmaGraphNode.nodeType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KarmaGraphNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KarmaGraphNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1439,7 +1864,7 @@
     "KarmaLedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1448,18 +1873,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "anchorRecords",
-          "cardinality": "MANY",
-          "displayName": "anchorRecords",
-          "linkTypeRid": "ri.KarmaLedgerEntry.ledger-entry-anchor.KarmaAnchorRecord",
-          "objectTypeApiName": "KarmaAnchorRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "graphNodes",
-          "cardinality": "MANY",
-          "displayName": "graphNodes",
-          "linkTypeRid": "ri.KarmaLedgerEntry.ledger-entry-subject-node.KarmaGraphNode",
+          "apiName": "sourceNode",
+          "cardinality": "ONE",
+          "displayName": "sourceNode",
+          "foreignKeyPropertyApiName": "nodeId",
+          "linkTypeRid": "ri.KarmaGraphNode.originates-ledger-entry.KarmaLedgerEntry",
           "objectTypeApiName": "KarmaGraphNode",
           "status": "ACTIVE"
         }
@@ -1468,7 +1886,7 @@
         "aliases": [],
         "apiName": "KarmaLedgerEntry",
         "datasources": [],
-        "description": "An individual entry in the karma ledger tracking cumulative karma changes for a subject.",
+        "description": "A single immutable entry in the karma ledger recording a karma transfer or adjustment.",
         "displayName": "Karma Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1478,24 +1896,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entryId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.KarmaLedgerEntry.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KarmaLedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cumulativeKarma": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "CumulativeKarma",
-            "rid": "ri.KarmaLedgerEntry.cumulativeKarma",
+            "displayName": "CreatedAt",
+            "rid": "ri.KarmaLedgerEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1526,24 +1944,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EntryTimestamp",
-            "rid": "ri.KarmaLedgerEntry.entryTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.KarmaLedgerEntry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fromNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FromNodeId",
+            "rid": "ri.KarmaLedgerEntry.fromNodeId",
             "status": {
               "type": "active"
             },
@@ -1574,24 +1992,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "karmaDelta": {
+          "karmaAmount": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "KarmaDelta",
-            "rid": "ri.KarmaLedgerEntry.karmaDelta",
+            "displayName": "KarmaAmount",
+            "rid": "ri.KarmaLedgerEntry.karmaAmount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subjectAddress": {
+          "nodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubjectAddress",
-            "rid": "ri.KarmaLedgerEntry.subjectAddress",
+            "displayName": "NodeId",
+            "rid": "ri.KarmaLedgerEntry.nodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KarmaLedgerEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KarmaLedgerEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SettledAt",
+            "rid": "ri.KarmaLedgerEntry.settledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ToNodeId",
+            "rid": "ri.KarmaLedgerEntry.toNodeId",
             "status": {
               "type": "active"
             },
@@ -1632,7 +2098,7 @@
     "RebirthProof": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1641,10 +2107,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessions",
+          "apiName": "proofs",
           "cardinality": "MANY",
-          "displayName": "sessions",
-          "linkTypeRid": "ri.RebirthProof.rebirth-proof-session.RebirthSession",
+          "displayName": "proofs",
+          "linkTypeRid": "ri.RebirthProof.belongs-rebirth-session.RebirthSession",
           "objectTypeApiName": "RebirthSession",
           "status": "ACTIVE"
         }
@@ -1653,7 +2119,7 @@
         "aliases": [],
         "apiName": "RebirthProof",
         "datasources": [],
-        "description": "A non-linkability proof generated by the rebirth circuit to verify identity continuity without exposing prior identity.",
+        "description": "A cryptographic proof generated by the rebirth circuit verifying non-linkability of a rebirth event.",
         "displayName": "Rebirth Proof",
         "icon": {
           "color": "#2D72D2",
@@ -1663,24 +2129,24 @@
         "pluralDisplayName": "",
         "primaryKey": "proofId",
         "properties": {
-          "circuitInputHash": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CircuitInputHash",
-            "rid": "ri.RebirthProof.circuitInputHash",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RebirthProof.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "circuitOutputHash": {
+          "circuitOutput": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CircuitOutputHash",
-            "rid": "ri.RebirthProof.circuitOutputHash",
+            "displayName": "CircuitOutput",
+            "rid": "ri.RebirthProof.circuitOutput",
             "status": {
               "type": "active"
             },
@@ -1747,12 +2213,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nullifierHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NullifierHash",
-            "rid": "ri.RebirthProof.nullifierHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RebirthProof.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proofDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProofDigest",
+            "rid": "ri.RebirthProof.proofDigest",
             "status": {
               "type": "active"
             },
@@ -1765,6 +2243,30 @@
             },
             "displayName": "ProofId",
             "rid": "ri.RebirthProof.proofId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RebirthProof.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionId",
+            "rid": "ri.RebirthProof.sessionId",
             "status": {
               "type": "active"
             },
@@ -1795,12 +2297,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verificationTimestamp": {
+          "verifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "VerificationTimestamp",
-            "rid": "ri.RebirthProof.verificationTimestamp",
+            "displayName": "VerifiedAt",
+            "rid": "ri.RebirthProof.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1817,7 +2319,7 @@
     "RebirthSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1826,19 +2328,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "proof",
+          "apiName": "session",
           "cardinality": "ONE",
-          "displayName": "proof",
+          "displayName": "session",
           "foreignKeyPropertyApiName": "proofId",
-          "linkTypeRid": "ri.RebirthProof.rebirth-proof-session.RebirthSession",
+          "linkTypeRid": "ri.RebirthProof.belongs-rebirth-session.RebirthSession",
           "objectTypeApiName": "RebirthProof",
           "status": "ACTIVE"
         },
         {
-          "apiName": "graphNodes",
+          "apiName": "rebirthedNodes",
           "cardinality": "MANY",
-          "displayName": "graphNodes",
-          "linkTypeRid": "ri.RebirthSession.session-graph-node.KarmaGraphNode",
+          "displayName": "rebirthedNodes",
+          "linkTypeRid": "ri.RebirthSession.rebirths-graph-node.KarmaGraphNode",
           "objectTypeApiName": "KarmaGraphNode",
           "status": "ACTIVE"
         }
@@ -1847,7 +2349,7 @@
         "aliases": [],
         "apiName": "RebirthSession",
         "datasources": [],
-        "description": "A session tracking the lifecycle of a rebirth event from initiation through proof generation to on-chain anchoring.",
+        "description": "A session tracking the lifecycle of a non-linkable rebirth event for a karma graph node.",
         "displayName": "Rebirth Session",
         "icon": {
           "color": "#2D72D2",
@@ -1857,12 +2359,12 @@
         "pluralDisplayName": "",
         "primaryKey": "sessionId",
         "properties": {
-          "completedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.RebirthSession.completedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RebirthSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1917,24 +2419,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "initiatorAddress": {
+          "initiatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "InitiatorAddress",
-            "rid": "ri.RebirthSession.initiatorAddress",
+            "displayName": "InitiatedAt",
+            "rid": "ri.RebirthSession.initiatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompleted": {
+          "isNonLinkable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCompleted",
-            "rid": "ri.RebirthSession.isCompleted",
+            "displayName": "IsNonLinkable",
+            "rid": "ri.RebirthSession.isNonLinkable",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RebirthSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginNodeId",
+            "rid": "ri.RebirthSession.originNodeId",
             "status": {
               "type": "active"
             },
@@ -1953,6 +2479,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RebirthSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "sessionId": {
             "dataType": {
               "type": "string"
@@ -1965,24 +2503,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionState": {
+          "sessionStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionState",
-            "rid": "ri.RebirthSession.sessionState",
+            "displayName": "SessionStatus",
+            "rid": "ri.RebirthSession.sessionStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "targetNodeId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.RebirthSession.startedAt",
+            "displayName": "TargetNodeId",
+            "rid": "ri.RebirthSession.targetNodeId",
             "status": {
               "type": "active"
             },
@@ -2019,54 +2557,176 @@
         "titleProperty": "sessionId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "karmaGraphAnchoringGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "karmaGraphAnchoringGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.karma-graph-anchoring-to-repository-anchor.KarmaAnchorRecord",
+          "objectTypeApiName": "KarmaAnchorRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "karmaGraphAnchoringDomainItems",
+          "cardinality": "MANY",
+          "displayName": "karmaGraphAnchoringDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.karma-graph-anchoring-to-canonical-parent.KarmaAnchorRecord",
+          "objectTypeApiName": "KarmaAnchorRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKarma",
-    "description": "Ontology for on-chain karma anchoring, rebirth non-linkability verification, and graph-based karma ledger operations.",
-    "displayName": "Karma Anchor Protocol Ontology",
+    "description": "Ontology for on-chain karma anchoring, rebirth verification, and graph-node lifecycle management within the Itonami karma system.",
+    "displayName": "Karma Graph Anchoring Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-karma-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

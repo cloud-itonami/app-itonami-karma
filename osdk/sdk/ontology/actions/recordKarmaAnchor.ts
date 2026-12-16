@@ -11,20 +11,38 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordKarmaAnchor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    anchorConfirmed: {
+      displayName: 'AnchorConfirmed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    anchorDigest: {
+      displayName: 'AnchorDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     anchorId: {
       displayName: 'AnchorId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    anchorTimestamp: {
-      displayName: 'AnchorTimestamp';
+    blockHeight: {
+      displayName: 'BlockHeight';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
     };
-    anchorTxHash: {
-      displayName: 'AnchorTxHash';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contractId: {
+      displayName: 'ContractId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -41,12 +59,6 @@ export namespace recordKarmaAnchor {
       nullable: false;
       type: 'boolean';
     };
-    entryId: {
-      displayName: 'EntryId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,22 +71,28 @@ export namespace recordKarmaAnchor {
       nullable: false;
       type: 'string';
     };
-    isImmutable: {
-      displayName: 'IsImmutable';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     karmaScore: {
       displayName: 'KarmaScore';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
-    subjectAddress: {
-      displayName: 'SubjectAddress';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    recordedAt: {
+      displayName: 'RecordedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +110,36 @@ export namespace recordKarmaAnchor {
   };
 
   /**
-   * Creates a new immutable karma anchor record on-chain for a given subject address and karma score.
+   * Creates a new immutable anchor record binding a karma score to a graph node at a specific block height.
    */
   export interface Params {
+    readonly anchorConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly anchorDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly anchorId: ActionParam.PrimitiveType<'string'>;
 
-    readonly anchorTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly blockHeight: ActionParam.PrimitiveType<'integer'>;
 
-    readonly anchorTxHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contractId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isImmutable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly karmaScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly karmaScore: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly subjectAddress: ActionParam.PrimitiveType<'string'>;
+    readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace recordKarmaAnchor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new immutable karma anchor record on-chain for a given subject address and karma score.
+     * Creates a new immutable anchor record binding a karma score to a graph node at a specific block height.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordKarmaAnchor.Params,
@@ -140,30 +164,33 @@ export namespace recordKarmaAnchor {
 }
 
 /**
- * Creates a new immutable karma anchor record on-chain for a given subject address and karma score.
+ * Creates a new immutable anchor record binding a karma score to a graph node at a specific block height.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [anchorConfirmed]
+ * @param {ActionParam.PrimitiveType<"string">} anchorDigest
  * @param {ActionParam.PrimitiveType<"string">} anchorId
- * @param {ActionParam.PrimitiveType<"timestamp">} anchorTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [anchorTxHash]
+ * @param {ActionParam.PrimitiveType<"integer">} blockHeight
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [contractId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entryId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isImmutable]
- * @param {ActionParam.PrimitiveType<"integer">} karmaScore
- * @param {ActionParam.PrimitiveType<"string">} subjectAddress
+ * @param {ActionParam.PrimitiveType<"double">} karmaScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordKarmaAnchor extends ActionDefinition<recordKarmaAnchor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordKarmaAnchor';
-    description: 'Creates a new immutable karma anchor record on-chain for a given subject address and karma score.';
+    description: 'Creates a new immutable anchor record binding a karma score to a graph node at a specific block height.';
     displayName: 'Record Karma Anchor';
     modifiedEntities: {
       KarmaAnchorRecord: {

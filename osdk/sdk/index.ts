@@ -11,9 +11,12 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  RepositoryAnchor,
+  KarmaAnchorContract,
   KarmaAnchorRecord,
   KarmaGraphNode,
   KarmaLedgerEntry,
+  SekaiShushuDomain,
   RebirthProof,
   RebirthSession,
 } from './ontology/objects.js';

@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateGraphNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     anchorId: {
       displayName: 'AnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    connectionCount: {
-      displayName: 'ConnectionCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,17 +35,17 @@ export namespace activateGraphNode {
       nullable: false;
       type: 'timestamp';
     };
+    currentKarma: {
+      displayName: 'CurrentKarma';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entryId: {
-      displayName: 'EntryId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,26 +59,20 @@ export namespace activateGraphNode {
       nullable: false;
       type: 'string';
     };
-    graphDepth: {
-      displayName: 'GraphDepth';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     nodeId: {
       displayName: 'NodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    nodeName: {
+      displayName: 'NodeName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -81,6 +81,18 @@ export namespace activateGraphNode {
       displayName: 'NodeType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     sessionId: {
@@ -104,32 +116,36 @@ export namespace activateGraphNode {
   };
 
   /**
-   * Activates a karma graph node, making it available for graph traversal and edge connections.
+   * Activates a karma graph node, making it eligible for karma ledger entries and anchoring.
    */
   export interface Params {
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly anchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly connectionCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly currentKarma: ActionParam.PrimitiveType<'double'>;
 
-    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly graphDepth: ActionParam.PrimitiveType<'integer'>;
-
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly nodeId: ActionParam.PrimitiveType<'string'>;
 
+    readonly nodeName: ActionParam.PrimitiveType<'string'>;
+
     readonly nodeType: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -141,7 +157,7 @@ export namespace activateGraphNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates a karma graph node, making it available for graph traversal and edge connections.
+     * Activates a karma graph node, making it eligible for karma ledger entries and anchoring.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateGraphNode.Params,
@@ -156,24 +172,26 @@ export namespace activateGraphNode {
 }
 
 /**
- * Activates a karma graph node, making it available for graph traversal and edge connections.
+ * Activates a karma graph node, making it eligible for karma ledger entries and anchoring.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
  * @param {ActionParam.PrimitiveType<"string">} [anchorId]
- * @param {ActionParam.PrimitiveType<"integer">} connectionCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} currentKarma
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entryId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} graphDepth
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
  * @param {ActionParam.PrimitiveType<"string">} nodeId
+ * @param {ActionParam.PrimitiveType<"string">} nodeName
  * @param {ActionParam.PrimitiveType<"string">} nodeType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [sessionId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -181,7 +199,7 @@ export namespace activateGraphNode {
 export interface activateGraphNode extends ActionDefinition<activateGraphNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateGraphNode';
-    description: 'Activates a karma graph node, making it available for graph traversal and edge connections.';
+    description: 'Activates a karma graph node, making it eligible for karma ledger entries and anchoring.';
     displayName: 'Activate Graph Node';
     modifiedEntities: {
       KarmaGraphNode: {

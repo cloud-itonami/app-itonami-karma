@@ -2,8 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KarmaAnchorRecord } from './KarmaAnchorRecord.js';
-import type { RebirthSession } from './RebirthSession.js';
 import type { KarmaLedgerEntry } from './KarmaLedgerEntry.js';
+import type { RebirthSession } from './RebirthSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,29 +19,37 @@ import type {
 
 export namespace KarmaGraphNode {
   export type PropertyKeys =
+    | 'activatedAt'
     | 'anchorId'
-    | 'connectionCount'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'currentKarma'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'graphDepth'
     | 'isActive'
-    | 'lastUpdated'
     | 'nodeId'
+    | 'nodeName'
     | 'nodeType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sessionId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly anchorRecord: $SingleLinkAccessor<KarmaAnchorRecord>;
-    readonly ledgerEntry: $SingleLinkAccessor<KarmaLedgerEntry>;
-    readonly session: $SingleLinkAccessor<RebirthSession>;
+    readonly anchorRecords: $SingleLinkAccessor<KarmaAnchorRecord>;
+    readonly ledgerEntries: KarmaLedgerEntry.ObjectSet;
+    readonly rebirthSession: $SingleLinkAccessor<RebirthSession>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +59,9 @@ export namespace KarmaGraphNode {
     /**
      *   property status: active
      *
-     *   display name: 'ConnectionCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly connectionCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,15 +71,15 @@ export namespace KarmaGraphNode {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CurrentKarma'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly currentKarma: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +95,9 @@ export namespace KarmaGraphNode {
     /**
      *   property status: active
      *
-     *   display name: 'GraphDepth'
-     */
-    readonly graphDepth: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastUpdated'
-     */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +107,27 @@ export namespace KarmaGraphNode {
     /**
      *   property status: active
      *
+     *   display name: 'NodeName'
+     */
+    readonly nodeName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NodeType'
      */
     readonly nodeType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -162,7 +176,7 @@ export interface KarmaGraphNode extends $ObjectTypeDefinition {
     strictProps: KarmaGraphNode.StrictProps;
     requiredProps: 'nodeId';
     apiName: 'KarmaGraphNode';
-    description: 'A node in the karma interaction graph representing an entity or event in the ledger.';
+    description: 'A vertex in the karma interaction graph representing an agent or entity with associated reputation.';
     displayName: 'Karma Graph Node';
     icon: {
       type: 'blueprint';
@@ -171,20 +185,26 @@ export interface KarmaGraphNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anchorRecord: $ObjectMetadata.Link<KarmaAnchorRecord, false>;
-      ledgerEntry: $ObjectMetadata.Link<KarmaLedgerEntry, false>;
-      session: $ObjectMetadata.Link<RebirthSession, false>;
+      anchorRecords: $ObjectMetadata.Link<KarmaAnchorRecord, false>;
+      ledgerEntries: $ObjectMetadata.Link<KarmaLedgerEntry, true>;
+      rebirthSession: $ObjectMetadata.Link<RebirthSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'nodeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +214,9 @@ export interface KarmaGraphNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConnectionCount'
+       *   display name: 'CanonicalTargetId'
        */
-      connectionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +226,15 @@ export interface KarmaGraphNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CurrentKarma'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      currentKarma: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EgressPermitted'
        */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,21 +250,9 @@ export interface KarmaGraphNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GraphDepth'
-       */
-      graphDepth: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastUpdated'
-       */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -254,9 +262,27 @@ export interface KarmaGraphNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'NodeName'
+       */
+      nodeName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NodeType'
        */
       nodeType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

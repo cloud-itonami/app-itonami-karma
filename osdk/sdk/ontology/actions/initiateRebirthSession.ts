@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateRebirthSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedAt: {
-      displayName: 'CompletedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,20 +41,38 @@ export namespace initiateRebirthSession {
       nullable: false;
       type: 'string';
     };
-    initiatorAddress: {
-      displayName: 'InitiatorAddress';
+    initiatedAt: {
+      displayName: 'InitiatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
-    isCompleted: {
-      displayName: 'IsCompleted';
+    isNonLinkable: {
+      displayName: 'IsNonLinkable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    originNodeId: {
+      displayName: 'OriginNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     proofId: {
       displayName: 'ProofId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,17 +83,17 @@ export namespace initiateRebirthSession {
       nullable: false;
       type: 'string';
     };
-    sessionState: {
-      displayName: 'SessionState';
+    sessionStatus: {
+      displayName: 'SessionStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    targetNodeId: {
+      displayName: 'TargetNodeId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,10 @@ export namespace initiateRebirthSession {
   };
 
   /**
-   * Starts a new rebirth session for an initiator address, transitioning state to initiated.
+   * Initiates a new non-linkable rebirth session for a graph node using the rebirth circuit.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +123,23 @@ export namespace initiateRebirthSession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly initiatorAddress: ActionParam.PrimitiveType<'string'>;
+    readonly initiatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isNonLinkable?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly originNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly proofId?: ActionParam.PrimitiveType<'string'> | null;
 
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly sessionId: ActionParam.PrimitiveType<'string'>;
 
-    readonly sessionState: ActionParam.PrimitiveType<'string'>;
+    readonly sessionStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly targetNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace initiateRebirthSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Starts a new rebirth session for an initiator address, transitioning state to initiated.
+     * Initiates a new non-linkable rebirth session for a graph node using the rebirth circuit.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateRebirthSession.Params,
@@ -140,30 +164,33 @@ export namespace initiateRebirthSession {
 }
 
 /**
- * Starts a new rebirth session for an initiator address, transitioning state to initiated.
+ * Initiates a new non-linkable rebirth session for a graph node using the rebirth circuit.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} initiatorAddress
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [initiatedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isNonLinkable]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} originNodeId
  * @param {ActionParam.PrimitiveType<"string">} [proofId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"string">} sessionState
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"string">} sessionStatus
+ * @param {ActionParam.PrimitiveType<"string">} targetNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiateRebirthSession extends ActionDefinition<initiateRebirthSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateRebirthSession';
-    description: 'Starts a new rebirth session for an initiator address, transitioning state to initiated.';
+    description: 'Initiates a new non-linkable rebirth session for a graph node using the rebirth circuit.';
     displayName: 'Initiate Rebirth Session';
     modifiedEntities: {
       RebirthSession: {
